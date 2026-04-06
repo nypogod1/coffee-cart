@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewpфort" content="width=device-width, initial-scale=1.0">
+    <title>Мир кофе - Каталог с корзиной</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="item.html">Каталог кофе</a></li>
+            <li><a href="bucket.html">Заказать</a></li>
+        </ul>
+    </nav>
+    <hr>
+    <h1>Каталог кофе с корзиной</h1>
+    <div class="filter-section">
+        <h3>Фильтр по цене</h3>
+        <div class="price-filter">
+            <input type="number" id="minPrice" placeholder="Мин. цена" value="0">
+            <input type="number" id="maxPrice" placeholder="Макс. цена" value="500">
+            <button id="applyFilterBtn">Применить фильтр</button>
+            <button id="resetFilterBtn">Сбросить</button>
+        </div>
+    </div>
+    <div class="catalog-grid" id="catalogGrid"></div>
+    <div class="cart-section">
+        <h2>Корзина</h2>
+        <ul class="cart-items" id="cartItems"></ul>
+        <div class="cart-total" id="cartTotal">Общая сумма: 0 ₽</div>
+        <div class="cart-buttons">
+            <button id="checkoutBtn">Оплатить</button>
+            <button id="clearCartBtn">Очистить корзину</button>
+        </div>
+    </div>
+    <hr>
+    <footer>
+        <p>&copy; Все права защищены</p>
+    </footer>
+</body>
+</html>
