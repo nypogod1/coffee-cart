@@ -92,9 +92,38 @@ const checkout = () => {
         clearCart();
     }
 };
+function saveCartToLocalStorage() {
+    localStorage.setItem("cart", JSON.stringify(cart));
+}
+function loadCartFromLocalStorage() {
+    const savedCart = localStorage.getItem("cart");
+    if (savedCart) {
+        cart = JSON.parse(savedCart);
+        renderCart();
+    }
+}
+function renderCart() {
+    console.log('Корзина обновлена:', cart);
+}
+function addToCart(product) {
+    cart.push(product);
+    saveCartToLocalStorage();
+    renderCart();
+}
+function removeFromCart(productId) {
+    cart = cart.filter(item => item.id !== productId);
+    saveCartToLocalStorage();
+    renderCart();
+}
+function clearCart() {
+    cart = [];
+    saveCartToLocalStorage();
+    renderCart();
+}
 document.addEventListener('DOMContentLoaded', () => {
     displayProducts(products);
     updateCartDisplay();
+    loadCartFromLocalStorage();
     document.getElementById('applyFilterBtn').addEventListener('click', applyPriceFilter);
     document.getElementById('resetFilterBtn').addEventListener('click', resetFilter);
     document.getElementById('checkoutBtn').addEventListener('click', checkout);
